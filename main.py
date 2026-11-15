@@ -540,6 +540,8 @@ def provider_request(client, provider, model):
         return (base + "/v1/messages", headers,
                 _anthropic_request_body(client, model))
     from urllib.parse import quote
+import utils.transport
+import utils.session
     url = "%s/v1beta/models/%s:generateContent" % (base, quote(model, safe=""))
     return (url, headers, _gemini_request_body(client, model))
 
